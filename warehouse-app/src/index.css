@@ -1,0 +1,182 @@
+:root {
+  font-family: 'Bahnschrift', 'Segoe UI', sans-serif;
+  color: #1d2c26;
+  background: #e8eeea;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* { box-sizing: border-box; }
+body { min-width: 320px; min-height: 100vh; margin: 0; }
+button, input { font: inherit; }
+button { color: inherit; }
+
+.app-shell {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  background: #e8eeea;
+}
+.warehouse-canvas { position: absolute; inset: 70px 0 0; }
+.warehouse-canvas canvas { display: block; touch-action: none; }
+
+.topbar {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  height: 70px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 0 26px;
+  color: #f4f5f0;
+  background: #17352c;
+}
+.brand-lockup, .site-label, .topbar-actions { display: flex; align-items: center; }
+.brand-lockup { flex: 0 0 225px; gap: 11px; }
+.brand-mark { display: grid; width: 34px; height: 34px; place-items: center; color: #f3bd73; border: 1px solid #557165; }
+.brand-name, .brand-caption, .eyebrow, .panel-heading, .panel-coordinate,
+.item-category, .item-id, .item-metadata dt, .inventory-list-heading,
+.panel-footer, .scene-legend span, .aisle-selector-label {
+  font-family: 'Consolas', 'Courier New', monospace;
+}
+.brand-name { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.11em; }
+.brand-caption { margin: 3px 0 0; color: #a7b8ae; font-size: 9px; letter-spacing: 0.12em; }
+.site-label { gap: 8px; color: #dce5de; font-size: 11px; font-weight: 650; letter-spacing: 0.055em; }
+.site-label svg { color: #e8b36b; }
+.site-divider { width: 1px; height: 14px; margin: 0 4px; background: #49645a; }
+.site-city { color: #a7b8ae; font: 10px 'Consolas', 'Courier New', monospace; }
+.topbar-actions { flex: 0 1 390px; justify-content: flex-end; gap: 10px; }
+.search-wrap { position: relative; display: flex; width: min(100%, 320px); height: 38px; align-items: center; gap: 9px; padding: 0 11px; color: #aabbb2; border: 1px solid #49645a; background: #214238; }
+.search-wrap:focus-within { border-color: #e8b36b; }
+.search-wrap input { width: 100%; min-width: 0; padding: 0; color: #f4f5f0; border: 0; outline: 0; background: transparent; font-size: 12px; }
+.search-wrap input::placeholder { color: #afbeb5; }
+.search-results { position: absolute; z-index: 10; top: calc(100% + 7px); right: 0; left: 0; padding: 5px; color: #1d2c26; border: 1px solid #d6dfd9; background: #f8faf8; box-shadow: 0 12px 30px #18362b24; }
+.search-results button { display: flex; width: 100%; align-items: center; gap: 10px; padding: 9px; text-align: left; border: 0; background: transparent; cursor: pointer; }
+.search-results button:hover, .search-results button:focus-visible { outline: 0; background: #e8efea; }
+.result-swatch, .inventory-swatch { flex: 0 0 auto; width: 9px; height: 24px; }
+.result-copy, .inventory-row-copy { display: grid; min-width: 0; gap: 3px; }
+.result-copy strong, .inventory-row-copy strong { overflow: hidden; font-size: 12px; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
+.result-copy small, .inventory-row-copy small { color: #728078; font: 10px 'Consolas', 'Courier New', monospace; }
+.icon-button { display: grid; width: 38px; height: 38px; flex: 0 0 auto; place-items: center; color: #e4ece6; border: 1px solid #49645a; background: #214238; cursor: pointer; }
+.icon-button:hover, .icon-button:focus-visible { color: #f3bd73; border-color: #e8b36b; outline: 0; }
+
+.scene-heading { position: absolute; z-index: 2; top: 101px; left: 28px; pointer-events: none; }
+.eyebrow { margin: 0 0 9px; color: #547367; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; }
+.eyebrow span { padding: 0 4px; color: #c48140; }
+.scene-heading h1 { margin: 0; color: #20382e; font-size: 28px; font-weight: 650; line-height: 1.1; }
+.scene-subtitle { display: block; margin-top: 7px; color: #687870; font-size: 12px; }
+.aisle-selector { position: absolute; z-index: 2; top: 50%; left: 25px; display: flex; flex-direction: column; align-items: center; gap: 7px; transform: translateY(-50%); }
+.aisle-selector-label { margin-bottom: 3px; color: #62736a; font-size: 9px; letter-spacing: 0.08em; }
+.aisle-button { width: 37px; height: 37px; padding: 0; color: #3c5147; border: 1px solid #c2cec5; background: #f4f7f3e8; font-size: 12px; font-weight: 700; cursor: pointer; }
+.aisle-button:hover, .aisle-button:focus-visible, .aisle-button.is-active { color: #f7f4ed; border-color: #bd793b; outline: 0; background: #bd793b; }
+.grid-toggle { position: absolute; z-index: 2; right: 344px; bottom: 28px; display: flex; height: 36px; align-items: center; gap: 8px; padding: 0 11px; color: #506158; border: 1px solid #c4d0c7; background: #f4f7f3e8; font-size: 11px; cursor: pointer; }
+.grid-toggle.is-active svg { color: #4d7d65; }
+.grid-toggle:hover, .grid-toggle:focus-visible { border-color: #bd793b; outline: 0; }
+.scene-legend { position: absolute; z-index: 2; bottom: 29px; left: 28px; display: flex; align-items: center; gap: 15px; padding: 10px 13px; border-left: 2px solid #bf7b3e; background: #f3f6f1e8; }
+.scene-legend div { display: grid; gap: 2px; }
+.scene-legend strong { color: #21392f; font-size: 16px; font-weight: 650; }
+.scene-legend span { color: #718078; font-size: 8px; letter-spacing: 0.06em; }
+.scene-legend i { width: 1px; height: 25px; background: #d2dbd4; }
+
+.details-panel { position: absolute; z-index: 3; top: 91px; right: 20px; bottom: 20px; display: flex; width: 306px; flex-direction: column; overflow: auto; padding: 20px 20px 14px; border-left: 1px solid #d5ded7; background: #f7f9f6f2; box-shadow: 0 8px 35px #1c362718; scrollbar-color: #b9c8be transparent; scrollbar-width: thin; }
+.panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: #6a7b71; font-size: 9px; font-weight: 700; letter-spacing: 0.07em; }
+.live-indicator { display: flex; align-items: center; gap: 6px; color: #4c7e62; font-size: 8px; }
+.live-indicator i, .stock-dot { width: 6px; height: 6px; border-radius: 50%; background: #68a579; }
+.details-panel h2 { margin: 18px 0 0; color: #21372e; font-size: 23px; font-weight: 650; line-height: 1.12; }
+.panel-coordinate { margin: 7px 0 0; color: #819087; font-size: 9px; letter-spacing: 0.035em; }
+.panel-coordinate span { padding: 0 4px; color: #c18145; }
+.stock-state { display: flex; align-items: center; gap: 8px; margin-top: 23px; padding: 10px 0; color: #587166; border-block: 1px solid #dce4de; font: 700 9px 'Consolas', 'Courier New', monospace; letter-spacing: 0.04em; }
+.stock-icon { display: grid; width: 28px; height: 28px; place-items: center; color: #b9783d; background: #f0e5d7; }
+.stock-dot { margin-left: auto; }
+.item-detail { padding-top: 18px; }
+.item-category { margin: 0; color: #a46d3c; font-size: 9px; letter-spacing: 0.04em; }
+.item-detail h3 { margin: 7px 0 0; color: #273a31; font-size: 20px; font-weight: 650; line-height: 1.18; }
+.item-id { display: flex; gap: 7px; margin: 8px 0 0; color: #819087; font-size: 9px; }
+.item-id strong { color: #53665c; font-weight: 600; }
+.quantity-block { display: flex; align-items: baseline; gap: 9px; margin-top: 19px; padding: 13px 0; border-block: 1px solid #dce4de; }
+.quantity-block strong { color: #25483a; font-size: 33px; font-weight: 650; line-height: 1; }
+.quantity-block span { color: #718078; font-size: 11px; }
+.item-metadata { display: grid; gap: 12px; margin: 16px 0 0; }
+.item-metadata div { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.item-metadata dt { color: #87948d; font-size: 8px; }
+.item-metadata dd { margin: 0; color: #46594f; font-size: 11px; text-align: right; }
+.empty-location { display: grid; justify-items: start; gap: 8px; margin-top: 23px; padding: 18px 0; border-block: 1px solid #dce4de; }
+.empty-location-mark { display: grid; width: 34px; height: 34px; place-items: center; color: #789083; background: #e8efea; }
+.empty-location strong { font-size: 15px; }
+.empty-location > span:last-child { color: #718078; font-size: 11px; line-height: 1.5; }
+.panel-separator { height: 1px; flex: 0 0 auto; margin: 17px 0 13px; background: #dce4de; }
+.inventory-list-heading { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 7px; color: #76867d; font-size: 8px; font-weight: 700; letter-spacing: 0.04em; }
+.inventory-list { display: grid; }
+.inventory-row { display: flex; min-height: 47px; align-items: center; gap: 9px; padding: 5px 2px; text-align: left; border: 0; border-bottom: 1px solid #e4eae5; background: transparent; cursor: pointer; }
+.inventory-row:hover, .inventory-row:focus-visible, .inventory-row.is-selected { outline: 0; background: #edf2ed; }
+.inventory-swatch { width: 4px; height: 25px; }
+.inventory-row-copy { flex: 1; }
+.inventory-row-copy strong { font-size: 11px; }
+.inventory-row-copy small { font-size: 9px; }
+.inventory-quantity { color: #52665a; font: 10px 'Consolas', 'Courier New', monospace; }
+.panel-footer { margin-top: auto; padding-top: 14px; color: #89968f; font-size: 8px; letter-spacing: 0.05em; }
+.panel-footer span { padding: 0 3px; color: #c18145; }
+
+@media (max-width: 900px) {
+  .topbar { gap: 12px; padding: 0 16px; }
+  .brand-lockup { flex-basis: 180px; }
+  .site-city, .site-divider { display: none; }
+  .details-panel { right: 14px; width: 282px; }
+  .grid-toggle { right: 310px; }
+  .scene-heading { left: 22px; }
+  .aisle-selector { left: 18px; }
+}
+
+@media (max-width: 620px) {
+  .app-shell { min-height: 540px; }
+  .warehouse-canvas { inset: 62px 0 0; }
+  .topbar { height: 62px; gap: 10px; padding: 0 12px; }
+  .brand-lockup { flex: 0 0 auto; gap: 8px; }
+  .brand-mark { width: 32px; height: 32px; }
+  .brand-name { font-size: 11px; }
+  .brand-caption { font-size: 8px; }
+  .site-label { display: none; }
+  .topbar-actions { flex: 1 1 auto; gap: 6px; }
+  .search-wrap { width: min(100%, 220px); height: 36px; gap: 6px; padding: 0 8px; }
+  .search-wrap input { font-size: 11px; }
+  .icon-button { width: 36px; height: 36px; }
+  .scene-heading { top: 78px; left: 14px; }
+  .scene-heading .eyebrow { margin-bottom: 5px; font-size: 8px; }
+  .scene-heading h1 { font-size: 21px; }
+  .scene-subtitle { max-width: 200px; margin-top: 4px; font-size: 10px; }
+  .aisle-selector { top: 43%; left: 10px; gap: 5px; }
+  .aisle-selector-label { font-size: 8px; }
+  .aisle-button { width: 32px; height: 32px; }
+  .details-panel { top: auto; right: 10px; bottom: 10px; left: 10px; width: auto; max-height: 37%; padding: 13px 15px 10px; border-top: 1px solid #d5ded7; border-left: 0; }
+  .details-panel h2 { margin-top: 9px; font-size: 19px; }
+  .panel-coordinate { margin-top: 4px; }
+  .stock-state { margin-top: 12px; padding: 7px 0; }
+  .stock-icon { width: 25px; height: 25px; }
+  .item-detail { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 10px; padding-top: 10px; }
+  .item-category, .item-detail h3, .item-id { grid-column: 1; }
+  .item-detail h3 { margin-top: 4px; font-size: 16px; }
+  .item-id { margin-top: 4px; }
+  .quantity-block { grid-column: 2; grid-row: 1 / span 3; flex-direction: column; align-items: flex-end; justify-content: center; gap: 2px; margin-top: 0; padding: 4px 0 4px 12px; border: 0; }
+  .quantity-block strong { font-size: 25px; }
+  .quantity-block span { font-size: 9px; }
+  .item-metadata { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .item-metadata div { align-items: flex-start; flex-direction: column; gap: 3px; }
+  .item-metadata dd { font-size: 10px; }
+  .panel-separator, .inventory-list-heading, .inventory-list, .panel-footer, .scene-legend, .grid-toggle { display: none; }
+  .empty-location { grid-template-columns: auto 1fr; align-items: center; column-gap: 10px; margin-top: 11px; padding: 10px 0; }
+  .empty-location-mark { grid-row: 1 / span 2; width: 30px; height: 30px; }
+  .empty-location strong { font-size: 13px; }
+  .empty-location > span:last-child { font-size: 10px; }
+}
+
+@media (max-width: 380px) {
+  .brand-caption { display: none; }
+  .search-wrap { min-width: 0; }
+  .details-panel { max-height: 39%; }
+}
